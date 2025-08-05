@@ -3,11 +3,11 @@
 #include "FileSystem.h"
 #include <iostream>
 
-class LsCommand : public Command {
+class lsCMD : public Command {
     std::shared_ptr<FileSystem> fs;
 
 public:
-    LsCommand(std::shared_ptr<FileSystem> _fs)
+    lsCMD(std::shared_ptr<FileSystem> _fs)
         : fs(std::move(_fs)) {
     }
 

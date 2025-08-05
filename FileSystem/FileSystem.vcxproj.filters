@@ -13,48 +13,69 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="Header Files\CMDHandler">
+      <UniqueIdentifier>{0101d760-0da1-4e06-b1b2-fd52f5575600}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\FileSystemHandler">
+      <UniqueIdentifier>{d82dd28a-6cf9-469e-8e3f-8633a53ef49d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\FileSystemHandler">
+      <UniqueIdentifier>{19896424-272b-449d-8943-8168fe686cbc}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="DirectoryNode.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="FileNode.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="main.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Application.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DirectoryNode.cpp">
+      <Filter>Source Files\FileSystemHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="FileNode.cpp">
+      <Filter>Source Files\FileSystemHandler</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="DirectoryNode.h">
+    <ClInclude Include="Application.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="FileNode.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Node.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="NodeCreator.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="CommandFactory.h">
+      <Filter>Header Files\CMDHandler</Filter>
     </ClInclude>
     <ClInclude Include="Command.h">
-      <Filter>Header Files</Filter>
+      <Filter>Header Files\CMDHandler</Filter>
     </ClInclude>
-    <ClInclude Include="mkdirCMD.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="CommandExecuter.h">
+      <Filter>Header Files\CMDHandler</Filter>
     </ClInclude>
-    <ClInclude Include="Node Factory.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="FileSystem.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="rmCMD.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="findCMD.h">
+      <Filter>Header Files\CMDHandler</Filter>
     </ClInclude>
     <ClInclude Include="lsCMD.h">
-      <Filter>Header Files</Filter>
+      <Filter>Header Files\CMDHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="mkdirCMD.h">
+      <Filter>Header Files\CMDHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="rmCMD.h">
+      <Filter>Header Files\CMDHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="DirectoryNode.h">
+      <Filter>Header Files\FileSystemHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="FileNode.h">
+      <Filter>Header Files\FileSystemHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="FileSystem.h">
+      <Filter>Header Files\FileSystemHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="Node.h">
+      <Filter>Header Files\FileSystemHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="NodeFactory.h">
+      <Filter>Header Files\FileSystemHandler</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

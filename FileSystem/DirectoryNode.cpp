@@ -1,6 +1,7 @@
 #include "DirectoryNode.h"
 
 #include <iostream>
+#include <algorithm>
 
 bool DirectoryNode::addChildren(std::shared_ptr<Node> node)
 {
@@ -28,3 +29,37 @@ void DirectoryNode::showChildrens() const {
         std::cout << name << " (" << (node->getNodeType() == NodeType::DIRECTORY ? "dir" : "file") << ")\n";
     }
 }
+
+void DirectoryNode::findChildrenHelper(
+    const std::shared_ptr<DirectoryNode>& currentNode,
+    const std::string& currentPath,
+    const std::string& targetName,
+    std::vector<std::string>& resultPaths) const
+{
+    for (const auto& [name, node] : currentNode->getChildrens())
+    {
+        std::string newPath = currentPath.empty() ? name : currentPath + "/" + name;
+
+        if (name == targetName)
+        {
+            resultPaths.push_back(newPath);
+        }
+
+        auto nextDir = std::dynamic_pointer_cast<DirectoryNode>(node);
+        if (nextDir)
+        {
+            findChildrenHelper(nextDir, newPath, targetName, resultPaths);
+        }
+    }
+}
+
+std::vector<std::string> DirectoryNode::findChildren(
+    std::shared_ptr<DirectoryNode> root,
+    const std::string& targetName) const
+{
+    std::vector<std::string> matchingPaths;
+    findChildrenHelper(root, "", targetName, matchingPaths);
+    return matchingPaths;
+}
+
+

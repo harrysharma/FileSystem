@@ -2,6 +2,7 @@
 #include "Node.h"
 #include <memory>
 #include <map>
+#include <vector>
 
 class DirectoryNode :
     public Node
@@ -15,6 +16,9 @@ public:
     bool addChildren(std::shared_ptr<Node> node);
     bool removeChildren(std::shared_ptr<Node> node);    
     void showChildrens() const;
+    void findChildrenHelper(const std::shared_ptr<DirectoryNode>& currentNode, const std::string& currentPath, const std::string& targetName, std::vector<std::string>& resultPaths) const;
+    std::vector<std::string> findChildren(std::shared_ptr<DirectoryNode> root, const std::string& targetName) const;
     const std::map<std::string, std::shared_ptr<Node>> getChildrens() const { return childrens; }
+    bool hasChildren() { return !childrens.empty(); }
 };
 

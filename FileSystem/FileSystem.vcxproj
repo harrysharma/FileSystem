@@ -124,18 +124,22 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Application.h" />
+    <ClInclude Include="CommandFactory.h" />
     <ClInclude Include="Command.h" />
+    <ClInclude Include="CommandExecuter.h" />
     <ClInclude Include="DirectoryNode.h" />
     <ClInclude Include="FileNode.h" />
     <ClInclude Include="FileSystem.h" />
+    <ClInclude Include="findCMD.h" />
     <ClInclude Include="lsCMD.h" />
     <ClInclude Include="mkdirCMD.h" />
-    <ClInclude Include="Node Factory.h" />
+    <ClInclude Include="NodeFactory.h" />
     <ClInclude Include="Node.h" />
-    <ClInclude Include="NodeCreator.h" />
     <ClInclude Include="rmCMD.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Application.cpp" />
     <ClCompile Include="DirectoryNode.cpp" />
     <ClCompile Include="FileNode.cpp" />
     <ClCompile Include="main.cpp" />

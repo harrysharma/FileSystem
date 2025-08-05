@@ -1,16 +1,18 @@
 #pragma once
+#include <string>
 
+namespace  CMDType
+{
+	std::string FIND	= "find";
+	std::string MKDIR	= "mkdir";
+	std::string LS		= "ls";
+	std::string RM		= "rm";
+}
 
 class Command
 {
 public:
-	virtual void execute() = 0;
+	virtual void execute() {};
 	virtual ~Command() = default;
 };
 
-class mkdirCMD : public Command
-{
-public:
-	void execute() override;
-
-};

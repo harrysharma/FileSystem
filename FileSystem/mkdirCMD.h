@@ -15,7 +15,12 @@ public:
 		auto dir = fs->getCurrentDirectory();
 		auto newFolder = std::make_shared<DirectoryNode>(dirName, dir);
 		if (dir->addChildren(newFolder))
-			std::cout << "Directory created: " << dirName << "\n";
+		{
+			fs->setCurrentDirectory(newFolder);
+			fs->setCurrPath(dirName);
+		}
+			
+		
 		else
 			std::cout << "Failed to create directory (maybe already exists?)\n";
 	}

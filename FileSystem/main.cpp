@@ -1,13 +1,9 @@
-#include <iostream>
-#include "FileNodess.h"
+#include "Application.h"
 
 int main()
 {
-	std::cout << "Welcome to nothing!!";
-	while (true)
-	{
-		std::cout << "Do you wanna create ";
 
-
-	}
+	Application app;
+	app.run();
+	return 0;
 }
