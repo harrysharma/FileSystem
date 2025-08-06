@@ -17,11 +17,13 @@ public:
     void execute() override {
         
         auto dir = fs->getCurrentDirectory();
-        auto paths = dir->findChildren(dir, dirName);
+        auto currPath = fs->getCurrPath();
+        auto currentDir = fs->getCurrentDirectory();
+        auto childrens = dir->findChildren(currentDir, currPath, dirName);
 
-        for (auto path : paths)
+        for (auto child : childrens)
         {
-            std::cout << std::format("{} IS FOUND AT : {}", dirName, path);
+            std::cout << std::format("{} IS FOUND AT : {}\n", dirName, child.second);
         }
     }
 };

@@ -7,6 +7,7 @@ namespace  CMDType
 	std::string MKDIR	= "mkdir";
 	std::string LS		= "ls";
 	std::string RM		= "rm";
+	std::string CD      = "cd";
 }
 
 class Command

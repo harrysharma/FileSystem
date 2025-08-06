@@ -6,6 +6,7 @@
 #include "mkdirCMD.h"
 #include "rmCMD.h"
 #include "Command.h"
+#include "cdCMD.h"
 
 class CommandFactory
 {
@@ -30,6 +31,10 @@ public:
 		else if (cmdType == CMDType::RM)
 		{
 			return make_shared<rmCMD>(fs, nodeName);
+		}
+		else if (cmdType == CMDType::CD)
+		{
+			return make_shared<cdCMD>(fs, nodeName);
 		}
 		else {
 			return nullptr;

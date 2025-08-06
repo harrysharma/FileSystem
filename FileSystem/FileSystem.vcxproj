@@ -125,6 +125,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="Application.h" />
+    <ClInclude Include="cdCMD.h" />
     <ClInclude Include="CommandFactory.h" />
     <ClInclude Include="Command.h" />
     <ClInclude Include="CommandExecuter.h" />
@@ -141,7 +142,7 @@
   <ItemGroup>
     <ClCompile Include="Application.cpp" />
     <ClCompile Include="DirectoryNode.cpp" />
-    <ClCompile Include="FileNode.cpp" />
+    <ClCompile Include="FileSystem.cpp" />
     <ClCompile Include="main.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

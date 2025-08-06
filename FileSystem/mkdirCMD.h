@@ -13,16 +13,12 @@ public:
 	void execute() override
 	{
 		auto dir = fs->getCurrentDirectory();
-		auto newFolder = std::make_shared<DirectoryNode>(dirName, dir);
-		if (dir->addChildren(newFolder))
+		auto newFolder = NodeFactory::createNode(dirName, NodeType::DIRECTORY, dir);
+		if (!dir->addChildren(newFolder))
 		{
-			fs->setCurrentDirectory(newFolder);
-			fs->setCurrPath(dirName);
+			std::cerr << "Failed to create directory (maybe already exists?)\n";
 		}
 			
-		
-		else
-			std::cout << "Failed to create directory (maybe already exists?)\n";
 	}
 	
 	

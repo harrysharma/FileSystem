@@ -33,7 +33,7 @@
     <ClCompile Include="DirectoryNode.cpp">
       <Filter>Source Files\FileSystemHandler</Filter>
     </ClCompile>
-    <ClCompile Include="FileNode.cpp">
+    <ClCompile Include="FileSystem.cpp">
       <Filter>Source Files\FileSystemHandler</Filter>
     </ClCompile>
   </ItemGroup>
@@ -76,6 +76,9 @@
     </ClInclude>
     <ClInclude Include="NodeFactory.h">
       <Filter>Header Files\FileSystemHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="cdCMD.h">
+      <Filter>Header Files\CMDHandler</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

@@ -22,7 +22,7 @@ public:
 			std::cout << "Removed: " << dirName << "\n";
 		}
 		else {
-			std::cout << "No such file or directory: " << dirName << "\n";
+			std::cerr << "No such file or directory: " << dirName << "\n";
 		}
 	}
 

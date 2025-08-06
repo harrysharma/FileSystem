@@ -34,15 +34,18 @@ void DirectoryNode::findChildrenHelper(
     const std::shared_ptr<DirectoryNode>& currentNode,
     const std::string& currentPath,
     const std::string& targetName,
-    std::vector<std::string>& resultPaths) const
+    std::map<std::shared_ptr<Node>, std::string>& resultPaths) const
 {
-    for (const auto& [name, node] : currentNode->getChildrens())
+    
+    for (auto child : currentNode->getChildrens())
     {
+        auto name = child.first;
+        auto node = child.second;
         std::string newPath = currentPath.empty() ? name : currentPath + "/" + name;
 
         if (name == targetName)
         {
-            resultPaths.push_back(newPath);
+            resultPaths[node] = newPath;
         }
 
         auto nextDir = std::dynamic_pointer_cast<DirectoryNode>(node);
@@ -53,12 +56,15 @@ void DirectoryNode::findChildrenHelper(
     }
 }
 
-std::vector<std::string> DirectoryNode::findChildren(
-    std::shared_ptr<DirectoryNode> root,
+std::map<std::shared_ptr<Node>,std::string> DirectoryNode::findChildren(
+    std::shared_ptr<DirectoryNode> currentNode,
+    const std::string& currPath,
     const std::string& targetName) const
 {
-    std::vector<std::string> matchingPaths;
-    findChildrenHelper(root, "", targetName, matchingPaths);
+    std::map<std::shared_ptr<Node>,std::string> matchingPaths;
+    //auto currentDir = std::dynamic_pointer_cast<DirectoryNode>(shared_from_this());
+    if(currentNode)
+        findChildrenHelper(currentNode, currPath, targetName, matchingPaths);
     return matchingPaths;
 }
 

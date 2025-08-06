@@ -16,7 +16,7 @@ private:
 	std::weak_ptr<Node> parent;
 public:
 	
-	Node(std::string _name, NodeType _type, std::shared_ptr<Node> _ptr = nullptr) : name(std::move(_name)), nodeType(_type), parent(_ptr) {}
+	Node(std::string _name, NodeType _type, std::shared_ptr<Node> _parent = nullptr) : name(std::move(_name)), nodeType(_type), parent(_parent) {}
 	void setName(std::string _name) { name = std::move(_name); }
 	std::string getName() const { return name; }
 	void setFileType(NodeType _type) { nodeType = _type; }
